@@ -128,10 +128,14 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right win
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
--- Clear built-in multicursors. CTRL-L stays mapped to window navigation.
-vim.keymap.set("n", "g<C-l>", function()
-	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
-end, { desc = "Clear multicursors" })
+-- Built-in multicursor helpers. CTRL-L stays mapped to window navigation.
+local mc_match = require("mc-match")
+
+vim.keymap.set("n", "g<C-l>", mc_match.clear, { desc = "Clear multicursors" })
+vim.keymap.set("x", "n", mc_match.next, { desc = "Add cursor at next match" })
+vim.keymap.set("x", "N", mc_match.next_skip, { desc = "Skip next match" })
+vim.keymap.set("x", "p", mc_match.prev, { desc = "Add cursor at previous match" })
+vim.keymap.set("x", "P", mc_match.prev_skip, { desc = "Skip previous match" })
 
 -- NOTE: Some terminals have colliding keymaps or are not able to send distinct keycodes
 -- vim.keymap.set("n", "<C-S-h>", "<C-w>H", { desc = "Move window to the left" })
